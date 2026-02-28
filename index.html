@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>A Coffee Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* JS akan handle smooth scroll */
+        html { scroll-behavior: auto; }
+
+        body {
+            background-color: #faf0e6;
+            color: #3e2723;
+            line-height: 1.6;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #8b4513;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header h1 {
+            color: #f5f5dc;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #f5f5dc;
+            margin-left: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #deb887;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #deb887;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO full width */
+        .hero {
+            width: 100%;
+            min-height: 90vh;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background-image: linear-gradient(
+                rgba(139, 69, 19, 0.4),
+                rgba(139, 69, 19, 0.4)
+            ), url(Τι\ βάζουμε\ στον\ καφέ\ μας;\ 7\ τρόποι\ να\ τον\ κάνουμε\ λίγο\ πιο\ υγιεινό\ _\ Ειδήσεις\ για\ την\ Οικονομία\ _\ newmoney.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f5f5dc;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            background-color: #d2691e;
+            color: #f5f5dc;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 6px 18px rgba(210, 105, 30, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #a0522d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(210, 105, 30, 0.6);
+        }
+
+        section {
+            padding: 80px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #8b4513;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #d2691e;
+            border-radius: 2px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 18px;
+            color: #5d4037;
+            background-color: rgba(222, 184, 135, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ===== MENU UPGRADE ===== */
+        .menu .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu .menu-category h3 {
+            font-size: 22px;
+            color: #8b4513;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            text-align: left;
+            display: inline-block;
+            padding: 8px 14px;
+            border-left: 4px solid #d2691e;
+            background: rgba(222, 184, 135, 0.15);
+            border-radius: 10px;
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-card {
+            background-color: #f5f5dc;
+            padding: 26px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #deb887;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-card .top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-card h4 {
+            color: #8b4513;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .menu-card p {
+            font-size: 15px;
+            color: #5d4037;
+            margin-bottom: 14px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #d2691e;
+            font-size: 18px;
+            background-color: rgba(210, 105, 30, 0.1);
+            padding: 8px 14px;
+            border-radius: 14px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(139, 69, 19, 0.12);
+            color: #8b4513;
+            font-weight: 700;
+        }
+
+        /* Gallery */
+        .gallery {
+            background-color: #f5f5dc;
+            padding: 80px 10%;
+            max-width: none;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: rgba(222, 184, 135, 0.1);
+            padding: 80px 10%;
+            max-width: none;
+        }
+
+        .testimonial-list {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: #f5f5dc;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 2px solid #deb887;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #5d4037;
+        }
+
+        .testimonial-card .author {
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #3e2723;
+            color: #f5f5dc;
+            padding: 50px 10% 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .footer-brand h3 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: rgba(245, 245, 220, 0.85);
+            font-size: 15px;
+            line-height: 1.8;
+            padding-right: 10px;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            color: #deb887;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(245, 245, 220, 0.9);
+            text-decoration: none;
+            padding: 6px 0;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .footer-links a:hover {
+            color: #deb887;
+            transform: translateX(2px);
+        }
+
+        .footer-contact .contact-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 8px 0;
+            color: rgba(245, 245, 220, 0.9);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .footer-contact .contact-item span {
+            display: inline-block;
+            min-width: 22px;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(245, 245, 220, 0.12);
+            margin: 26px auto 16px;
+            max-width: 1200px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(245, 245, 220, 0.75);
+            font-size: 14px;
+        }
+
+        .footer-bottom a {
+            color: rgba(245, 245, 220, 0.85);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #deb887;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 15px;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>A CoffeeShop</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu-title">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h2>Nikmati Kopi Terbaik</h2>
+        <p>Hangat, Aromatik, dan Penuh Cerita</p>
+        <a href="#menu-title" class="btn">Lihat Menu</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>Tentang Kami</h2>
+    <p>
+        A CoffeeShop adalah kedai kopi yang menyajikan kopi berkualitas tinggi
+        dengan suasana nyaman. Cocok untuk belajar, bekerja, dan bersantai.
+        Kami menggunakan biji kopi pilihan dari petani lokal untuk rasa autentik.
+    </p>
+</section>
+
+<section class="menu" id="menu">
+    <h2 id="menu-title">Menu A CoffeShop</h2>
+
+    <div class="menu-category">
+        <h3>Espresso Based</h3>
+        <div class="menu-list">
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Espresso</h4>
+                    <div class="price">Rp 18.000</div>
+                </div>
+                <p>Kopi hitam pekat dengan aroma khas.</p>
+                <span class="badge">Strong</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Americano</h4>
+                    <div class="price">Rp 20.000</div>
+                </div>
+                <p>Espresso dengan air panas, clean & smooth.</p>
+                <span class="badge">Light</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Cappuccino</h4>
+                    <div class="price">Rp 25.000</div>
+                </div>
+                <p>Perpaduan espresso, susu, dan foam lembut.</p>
+                <span class="badge">Classic</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Latte</h4>
+                    <div class="price">Rp 23.000</div>
+                </div>
+                <p>Espresso dengan susu creamy, nyaman diminum.</p>
+                <span class="badge">Best Seller</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Caramel Latte</h4>
+                    <div class="price">Rp 28.000</div>
+                </div>
+                <p>Latte manis dengan sentuhan caramel.</p>
+                <span class="badge">Sweet</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Mocha</h4>
+                    <div class="price">Rp 30.000</div>
+                </div>
+                <p>Espresso + cokelat + susu, rich & cozy.</p>
+                <span class="badge">Choco</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-category">
+        <h3>Manual Brew</h3>
+        <div class="menu-list">
+            <div class="menu-card">
+                <div class="top">
+                    <h4>V60</h4>
+                    <div class="price">Rp 27.000</div>
+                </div>
+                <p>Pour over dengan profil rasa bersih dan aromatik.</p>
+                <span class="badge">Floral</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Japanese Iced (V60)</h4>
+                    <div class="price">Rp 29.000</div>
+                </div>
+                <p>Diseduh panas lalu dituang ke es, wangi maksimal.</p>
+                <span class="badge">Iced</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>French Press</h4>
+                    <div class="price">Rp 26.000</div>
+                </div>
+                <p>Body lebih tebal, cocok untuk yang suka bold.</p>
+                <span class="badge">Bold</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-category">
+        <h3>Non Coffee</h3>
+        <div class="menu-list">
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Chocolate</h4>
+                    <div class="price">Rp 24.000</div>
+                </div>
+                <p>Cokelat hangat yang creamy, kids-friendly.</p>
+                <span class="badge">Comfort</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Matcha Latte</h4>
+                    <div class="price">Rp 28.000</div>
+                </div>
+                <p>Matcha lembut dengan susu, earthy & smooth.</p>
+                <span class="badge">Green</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Lemon Tea</h4>
+                    <div class="price">Rp 18.000</div>
+                </div>
+                <p>Segar, ringan, dan cocok untuk siang hari.</p>
+                <span class="badge">Fresh</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-category">
+        <h3>Pastry & Snacks</h3>
+        <div class="menu-list">
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Croissant Butter</h4>
+                    <div class="price">Rp 22.000</div>
+                </div>
+                <p>Renyal di luar, lembut di dalam.</p>
+                <span class="badge">Warm</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Banana Bread</h4>
+                    <div class="price">Rp 20.000</div>
+                </div>
+                <p>Manis pas, cocok dipairing dengan latte.</p>
+                <span class="badge">Pairing</span>
+            </div>
+
+            <div class="menu-card">
+                <div class="top">
+                    <h4>Cheese Cake</h4>
+                    <div class="price">Rp 32.000</div>
+                </div>
+                <p>Lembut, creamy, dan premium.</p>
+                <span class="badge">Premium</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <h2>Galeri Kedai</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="Coffee shop in the city with surrounding trees stock photography.jpg" alt="Interior Kedai">
+        </div>
+        <div class="gallery-item">
+            <img src="Semekar Coffee - Biji Bubuk Kopi Arabika Strawberry Garden Infused Specialty Roasted.jpg" alt="Biji Kopi">
+        </div>
+        <div class="gallery-item">
+            <img src="Cup of coffee on dark background Aesthetic photo of coffee International coffee day _ Premium AI-gen.jpg" alt="Cangkir Kopi">
+        </div>
+    </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+    <h2>Testimoni Pelanggan</h2>
+    <div class="testimonial-list">
+        <div class="testimonial-card">
+            <p>"CoffeShop terbaik yang pernah saya coba dan kunjungi! Suasana sangat nyaman untuk bekerja."</p>
+            <div class="author">- Jeni, Bali</div>
+        </div>
+        <div class="testimonial-card">
+            <p>"Aroma kopi yang menggoda dan pelayanan ramah. Saya selalu kembali ke sini."</p>
+            <div class="author">- Fillia, Surabaya</div>
+        </div>
+        <div class="testimonial-card">
+            <p>"Tempat ideal untuk bersantai dengan secangkir latte hangat."</p>
+            <div class="author">- Wira, Bali</div>
+        </div>
+        <div class="testimonial-card">
+            <p>"Tempat ideal untuk kumpul bersama teman dibarengi dengan cerita cerita sambil menikmati kopi."</p>
+            <div class="author">- Lanang, Bali</div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" style="padding: 60px 10%; max-width: 1200px; margin: 0 auto; text-align: center;">
+    <h2>Kontak</h2>
+    <p>Silakan cek info kontak lengkap di bawah ya.</p>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>A CoffeShop</h3>
+            <p>
+                Kedai kopi dengan biji pilihan, suasana hangat, dan rasa yang konsisten.
+                Cocok untuk kerja, ngobrol, atau me-time.
+            </p>
+        </div>
+
+        <div class="footer-col footer-links">
+            <h4>Navigasi</h4>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu-title">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-col footer-contact">
+            <h4>Kontak</h4>
+            <div class="contact-item"><span>📍</span><div>Jl. Kemuda 2 No 14</div></div>
+            <div class="contact-item"><span>📞</span><div>0812-3456-7777</div></div>
+            <div class="contact-item"><span>📧</span><div>ACoffeShop@email.com</div></div>
+        </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+        <div>© 2026 A CoffeShop. All Rights Reserved.</div>
+        <div>
+            <a href="#home">Kembali ke atas ↑</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const anchorLinks = document.querySelectorAll('a[href^="#"]');
+  const header = document.querySelector("header");
+
+  function getScrollTarget(el) {
+    // Kalau target adalah SECTION, cari judul (h2) di dalamnya supaya yang pas itu tulisannya
+    const tag = el.tagName.toLowerCase();
+    if (tag === "section") {
+      const h2 = el.querySelector("h2");
+      if (h2) return h2;
+    }
+    return el; // default: element itu sendiri
+  }
+
+  function scrollToCenter(target) {
+    const headerHeight = header ? header.offsetHeight : 0;
+
+    const elementTop = target.getBoundingClientRect().top + window.pageYOffset;
+    const centerOffset = (window.innerHeight / 2) - (target.offsetHeight / 2);
+
+    // Offset header biar aman (sticky)
+    const top = elementTop - centerOffset - (headerHeight / 2);
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: "smooth"
+    });
+  }
+
+  anchorLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("href");
+      if (!id || id === "#") return;
+
+      const el = document.querySelector(id);
+      if (!el) return;
+
+      e.preventDefault();
+
+      const target = getScrollTarget(el);
+      scrollToCenter(target);
+
+      history.pushState(null, "", id);
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
